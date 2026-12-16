@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="936" height="728" viewBox="0 0 936 728" role="img" aria-labelledby="title description">
+  <title id="title">Relative ranking vs. absolute reward scores · Architecture and data flow</title>
+  <desc id="description">Softmax policy → Trajectory group (sample G=6 responses). Trajectory group → Absolute judge: noisy scores. Trajectory group → Relative judge: joint ranking. Trajectory group → Verifiable check: fact present?. Absolute judge: noisy scores → Group normalization: r - mean / std. Relative judge: joint ranking → Group normalization: r - mean / std. Verifiable check: fact present? → Group normalization: r - mean / std (mix 0.5/0.5). Group normalization: r - mean / std → Policy update (advantages). Policy update → Softmax policy.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-join" class="glyph"><circle cx="10" cy="8" r="5"/><circle cx="24" cy="40" r="5"/><circle cx="38" cy="8" r="5"/><path d="M10 13c0 12 14 7 14 22m14-22c0 12-14 7-14 22"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-target" class="glyph"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g>
+  </defs>
+  <rect x="1" y="1" width="934" height="726" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M725.18,68.38 C678.72,96.15 612.41,135.8 562.89,165.41" class="edge-bg"/><path d="M725.18,68.38 C678.72,96.15 612.41,135.8 562.89,165.41" class="edge"/><polygon class="arrow" points="564.75,168.5 554.06,170.69 561.05,162.31"/></g>
+    <g class="gray"><path d="M391.47,241.37 C351.01,254.41 304.17,269.51 261.51,283.26" class="edge-bg"/><path d="M391.47,241.37 C351.01,254.41 304.17,269.51 261.51,283.26" class="edge"/><polygon class="arrow" points="262.78,286.64 251.87,286.36 260.56,279.77"/></g>
+    <g class="gray"><path d="M472.57,241.21 C465.25,252.06 456.96,264.33 449.03,276.08" class="edge-bg"/><path d="M472.57,241.21 C465.25,252.06 456.96,264.33 449.03,276.08" class="edge"/><polygon class="arrow" points="452.22,277.8 443.47,284.32 446.24,273.77"/></g>
+    <g class="gray"><path d="M552.33,241.37 C573.28,253.57 597.32,267.56 619.67,280.57" class="edge-bg"/><path d="M552.33,241.37 C573.28,253.57 597.32,267.56 619.67,280.57" class="edge"/><polygon class="arrow" points="621.39,277.4 628.48,285.7 617.77,283.63"/></g>
+    <g class="gray"><path d="M230.82,364.44 C292.79,387.92 372.82,418.24 437.11,442.61" class="edge-bg"/><path d="M230.82,364.44 C292.79,387.92 372.82,418.24 437.11,442.61" class="edge"/><polygon class="arrow" points="438.13,439.14 446.49,446.16 435.58,445.88"/></g>
+    <g class="gray"><path d="M447.52,364.44 C465.76,386.11 488.9,413.6 508.48,436.86" class="edge-bg"/><path d="M447.52,364.44 C465.76,386.11 488.9,413.6 508.48,436.86" class="edge"/><polygon class="arrow" points="511.07,434.34 514.94,444.54 505.55,438.98"/></g>
+    <g class="gray"><path d="M661.16,364.44 C640.92,386.21 615.2,413.85 593.5,437.18" class="edge-bg"/><path d="M661.16,364.44 C640.92,386.21 615.2,413.85 593.5,437.18" class="edge"/><polygon class="arrow" points="596.18,439.59 586.52,444.67 590.9,434.67"/></g>
+    <g class="gray"><path d="M603.51,524.48 C636.53,547.18 678.69,576.16 712.7,599.54" class="edge-bg"/><path d="M603.51,524.48 C636.53,547.18 678.69,576.16 712.7,599.54" class="edge"/><polygon class="arrow" points="714.67,596.52 721.12,605.33 710.59,602.47"/></g>
+    <g class="gray"><path d="M807.26,607.69 C833.42,578.56 865,533.72 865,487 865,206 865,206 865,206 865,159.6 839.78,112.71 816.98,79.8" class="edge-bg"/><path d="M807.26,607.69 C833.42,578.56 865,533.72 865,487 865,206 865,206 865,206 865,159.6 839.78,112.71 816.98,79.8" class="edge"/><polygon class="arrow" points="814.12,81.99 811.04,71.53 819.97,77.79"/></g>
+    <g class="violet"><rect class="node" x="678.5" y="0" width="205" height="68" rx="14"/><circle class="well" cx="709.5" cy="34" r="20"/><use xlink:href="#i-shield" transform="translate(696.3,20.8) scale(.55)"/><text x="802" y="40" class="main">Softmax policy</text></g>
+    <g class="violet"><rect class="node" x="384.5" y="173" width="221" height="68" rx="14"/><circle class="well" cx="415.5" cy="207" r="20"/><use xlink:href="#i-target" transform="translate(402.3,193.8) scale(.55)"/><text x="516" y="213" class="main">Trajectory group</text></g>
+    <g class="violet"><rect class="node" x="0" y="288" width="264" height="76" rx="14"/><circle class="well" cx="31" cy="326" r="20"/><use xlink:href="#i-scale" transform="translate(17.8,312.8) scale(.55)"/><text x="153" y="320.5" class="main">Absolute judge: noisy</text><text x="153" y="343.5" class="main">scores</text></g>
+    <g class="violet"><rect class="node" x="291.5" y="288" width="249" height="76" rx="14"/><circle class="well" cx="322.5" cy="326" r="20"/><use xlink:href="#i-scale" transform="translate(309.3,312.8) scale(.55)"/><text x="437" y="320.5" class="main">Relative judge: joint</text><text x="437" y="343.5" class="main">ranking</text></g>
+    <g class="amber"><rect class="node" x="568" y="288" width="256" height="76" rx="14"/><circle class="well" cx="599" cy="326" r="20"/><use xlink:href="#i-split" transform="translate(585.8,312.8) scale(.55)"/><text x="717" y="320.5" class="main">Verifiable check: fact</text><text x="717" y="343.5" class="main">present?</text></g>
+    <g class="green"><rect class="node" x="406" y="448" width="286" height="76" rx="14"/><circle class="well" cx="437" cy="486" r="20"/><use xlink:href="#i-join" transform="translate(423.8,472.8) scale(.55)"/><text x="570" y="480.5" class="main">Group normalization: r -</text><text x="570" y="503.5" class="main">mean / std</text></g>
+    <g class="violet"><rect class="node" x="676" y="608" width="194" height="68" rx="14"/><circle class="well" cx="707" cy="642" r="20"/><use xlink:href="#i-shield" transform="translate(693.8,628.8) scale(.55)"/><text x="794" y="648" class="main">Policy update</text></g>
+    <g class="gray"><rect class="pill" x="684.33" y="95" width="115" height="51" rx="10"/><text x="741.83" y="115.6" class="badge">sample G=6</text><text x="741.83" y="136.6" class="badge">responses</text></g>
+    <g class="gray"><rect class="pill" x="643.99" y="391" width="109" height="30" rx="10"/><text x="698.49" y="411.6" class="badge">mix 0.5/0.5</text></g>
+    <g class="gray"><rect class="pill" x="691.65" y="551" width="111" height="30" rx="10"/><text x="747.15" y="571.6" class="badge">advantages</text></g>
+  </g>
+</svg>
