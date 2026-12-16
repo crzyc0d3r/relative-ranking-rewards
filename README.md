@@ -1,9 +1,8 @@
-# relative-ranking-rewards
+# Relative ranking vs. absolute reward scores
 
-A minimal, fully offline simulation of why **relative ranking beats absolute
-scoring** when an LLM judge is the reward signal for group-relative RL
-(the idea behind general-purpose reward functions such as
-[RULER in OpenPipe's ART framework](https://github.com/OpenPipe/ART)).
+Compare absolute scores with relative ranks as reward signals for
+group-relative reinforcement learning. This offline simulation explores
+the idea behind [RULER in OpenPipe's ART framework](https://github.com/OpenPipe/ART).
 
 ## The problem
 
@@ -52,18 +51,7 @@ reliably; the mixed signal separates "contains the fact" (verifiable) from
 | `train.py` | Experiment driver: both judges + mixed verifiable reward, 20 seeds, summary table, `learning_curves.png` |
 | `requirements.txt` | numpy, matplotlib |
 
-```mermaid
-flowchart LR
-    P[Softmax policy] -->|sample G=6 responses| G[Trajectory group]
-    G --> JA[Absolute judge: noisy scores]
-    G --> JR[Relative judge: joint ranking]
-    G --> V[Verifiable check: fact present?]
-    JA --> N[Group normalization: r - mean / std]
-    JR --> N
-    V -->|mix 0.5/0.5| N
-    N -->|advantages| U[Policy update]
-    U --> P
-```
+![Relative ranking vs. absolute reward scores · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
