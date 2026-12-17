@@ -26,19 +26,19 @@ fit — that is the core insight this repo isolates and measures.
   `faithful (0.95)`, `faithful_verbose (0.70)`,
   `partial_hallucination (0.45)`, `ignores_context (0.05)`.
 - Each step samples a **group** of 6 responses for the same query, scores
-  them with a judge, computes group-normalized advantages
-  (`(r − mean) / std`), and applies a REINFORCE update — the same
-  normalization used by group-relative policy optimization.
+  them with a judge, and applies a REINFORCE update. For group mean $`\mu`$
+  and standard deviation $`\sigma`$, the advantage is $`A_i=(r_i-\mu)/\sigma`$.
+  If $`\sigma\le 10^{-8}`$, the implementation only subtracts the mean.
 - Two simulated judges provide rewards:
   - **AbsoluteJudge** — true quality + heavy independent noise (a judge
     scoring each answer in isolation, miscalibrated);
   - **RelativeJudge** — ranks the group jointly with only light comparison
     noise and emits evenly spaced rank scores in `[0, 1]`.
 - A third run mixes a **binary verifiable reward** (gold fact present?) with
-  the judge score `r = 0.5·verify + 0.5·judge`, showing how deterministic
+  the judge score $`r=0.5\,r_{\mathrm{verify}}+0.5\,r_{\mathrm{judge}}`$, showing how deterministic
   checks and judge rankings can be layered.
 
-Expected result: the relative-ranking judge drives `P(faithful)` toward ~1
+Expected result: the relative-ranking judge drives $`P(\mathrm{faithful})`$ toward ~1
 quickly and stably; the noisy absolute judge learns slower and less
 reliably; the mixed signal separates "contains the fact" (verifiable) from
 "is actually a good answer" (judge).
@@ -60,7 +60,7 @@ pip install -r requirements.txt
 python train.py
 ```
 
-Console output shows final behavior distributions and `P(faithful)` under
+Console output shows final behavior distributions and $`P(\mathrm{faithful})`$ under
 each reward signal; `learning_curves.png` plots the three learning curves.
 
 ## Practical notes this mirrors
